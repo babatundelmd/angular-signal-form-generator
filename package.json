@@ -1,0 +1,165 @@
+{
+  "name": "angular-signal-forms-generator",
+  "displayName": "Angular Signal Forms Generator",
+  "description": "Generate Angular Signal Forms with intelligent scaffolding, TypeScript interface inference, and Reactive Forms migration",
+  "version": "1.0.0",
+  "publisher": "your-publisher-name",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/angular-signal-forms-generator"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "angular",
+    "signal forms",
+    "forms",
+    "reactive forms",
+    "code generator",
+    "scaffold",
+    "typescript"
+  ],
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:html"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "signalForms.generate",
+        "title": "Generate Signal Form",
+        "category": "Signal Forms"
+      },
+      {
+        "command": "signalForms.generateFromInterface",
+        "title": "Generate Signal Form from Interface",
+        "category": "Signal Forms"
+      },
+      {
+        "command": "signalForms.generateControl",
+        "title": "Generate FormControl",
+        "category": "Signal Forms"
+      },
+      {
+        "command": "signalForms.migrate",
+        "title": "Migrate Reactive Form to Signal Form",
+        "category": "Signal Forms"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "signalForms.generate",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "signalForms.generateFromInterface",
+          "when": "editorLangId == typescript",
+          "group": "1_modification@1"
+        },
+        {
+          "command": "signalForms.migrate",
+          "when": "editorLangId == typescript",
+          "group": "1_modification@2"
+        }
+      ]
+    },
+    "snippets": [
+      {
+        "language": "typescript",
+        "path": "./snippets/signal-forms.json"
+      },
+      {
+        "language": "html",
+        "path": "./snippets/signal-forms.json"
+      }
+    ],
+    "configuration": {
+      "title": "Angular Signal Forms Generator",
+      "properties": {
+        "signalForms.defaultStandalone": {
+          "type": "boolean",
+          "default": true,
+          "description": "Generate standalone components by default"
+        },
+        "signalForms.generateTemplate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Generate HTML template file by default"
+        },
+        "signalForms.generateSpec": {
+          "type": "boolean",
+          "default": false,
+          "description": "Generate unit test file by default"
+        },
+        "signalForms.useOnPush": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use OnPush change detection strategy"
+        },
+        "signalForms.inlineTemplate": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use inline template instead of separate file"
+        },
+        "signalForms.addSubmitHandler": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add onSubmit handler to generated components"
+        },
+        "signalForms.preferredQuoteStyle": {
+          "type": "string",
+          "enum": [
+            "single",
+            "double"
+          ],
+          "default": "single",
+          "description": "Preferred quote style for generated code"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "signalForms.generate",
+        "key": "ctrl+shift+f ctrl+shift+g",
+        "mac": "cmd+shift+f cmd+shift+g",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js --production",
+    "watch": "node esbuild.js --watch",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vscode/test-electron": "^2.3.8",
+    "@vscode/vsce": "^2.22.0",
+    "esbuild": "^0.19.8",
+    "eslint": "^8.55.0",
+    "mocha": "^11.7.5",
+    "typescript": "^5.3.2"
+  },
+  "dependencies": {
+    "typescript": "^5.3.2"
+  }
+}

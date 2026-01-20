@@ -1,0 +1,88 @@
+{
+    "Signal FormControl": {
+        "prefix": [
+            "sf-control",
+            "sfc"
+        ],
+        "body": [
+            "readonly ${1:fieldName} = new FormControl<${2:string}>($3, {",
+            "  ${4:nonNullable: true,}",
+            "  ${5:validators: [Validators.required],}",
+            "});"
+        ],
+        "description": "Create a typed FormControl with Signal Forms pattern"
+    },
+    "Signal FormControl (nullable)": {
+        "prefix": [
+            "sf-control-null",
+            "sfcn"
+        ],
+        "body": [
+            "readonly ${1:fieldName} = new FormControl<${2:string} | null>(null, {",
+            "  validators: [${3:Validators.required}],",
+            "});"
+        ],
+        "description": "Create a nullable FormControl"
+    },
+    "Signal FormGroup": {
+        "prefix": [
+            "sf-group",
+            "sfg"
+        ],
+        "body": [
+            "readonly ${1:form} = new FormGroup({",
+            "  ${2:field}: this.${2:field},",
+            "});"
+        ],
+        "description": "Create a FormGroup referencing class FormControls"
+    },
+    "Signal FormArray": {
+        "prefix": [
+            "sf-array",
+            "sfa"
+        ],
+        "body": [
+            "readonly ${1:items} = new FormArray<FormControl<${2:string}>>([]);"
+        ],
+        "description": "Create a typed FormArray"
+    },
+    "Form Submit Handler": {
+        "prefix": [
+            "sf-submit",
+            "sfs"
+        ],
+        "body": [
+            "onSubmit(): void {",
+            "  if (this.${1:form}.valid) {",
+            "    const value = this.${1:form}.getRawValue();",
+            "    ${2:console.log('Submitted:', value);}",
+            "  }",
+            "}"
+        ],
+        "description": "Form submit handler with validation check"
+    },
+    "Form Field Template": {
+        "prefix": [
+            "sf-field-template",
+            "sfft"
+        ],
+        "body": [
+            "<div class=\"form-field\">",
+            "  <label for=\"${1:field}\">${2:Label}</label>",
+            "  <input",
+            "    id=\"${1:field}\"",
+            "    type=\"${3:text}\"",
+            "    [formControl]=\"${1:field}\"",
+            "  />",
+            "  @if (${1:field}.invalid && ${1:field}.touched) {",
+            "    <div class=\"error\">",
+            "      @if (${1:field}.hasError('required')) {",
+            "        <span>${2:Label} is required</span>",
+            "      }",
+            "    </div>",
+            "  }",
+            "</div>"
+        ],
+        "description": "Complete form field with error handling"
+    }
+}
