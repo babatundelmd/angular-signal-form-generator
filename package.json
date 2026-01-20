@@ -3,10 +3,10 @@
   "displayName": "Angular Signal Forms Generator",
   "description": "Generate Angular Signal Forms with intelligent scaffolding, TypeScript interface inference, and Reactive Forms migration",
   "version": "1.0.0",
-  "publisher": "your-publisher-name",
+  "publisher": "@babatundelmd",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/angular-signal-forms-generator"
+    "url": "https://github.com/babatundelmd/angular-signal-form-generator"
   },
   "engines": {
     "vscode": "^1.85.0"
