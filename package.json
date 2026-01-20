@@ -140,7 +140,9 @@
     "vscode:prepublish": "npm run build",
     "build": "node esbuild.js --production",
     "watch": "node esbuild.js --watch",
+    "compile": "tsc",
     "lint": "eslint src --ext ts",
+    "pretest": "npm run compile",
     "test": "node ./out/test/runTest.js",
     "package": "vsce package",
     "publish": "vsce publish"
